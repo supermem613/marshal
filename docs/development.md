@@ -2,6 +2,8 @@
 
 ## 🧪 Build, test, lint
 
+Node.js 26 or later is required.
+
 ```pwsh
 npm install                   # one-time
 npm run build                 # eslint + tsc --noEmit (test) + tsc (emit)

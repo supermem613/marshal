@@ -17,8 +17,10 @@ Both bind to the same dotfiles repo. Together they reproduce a machine.
 
 Cold-start, bare metal → manifest seeded → machine provisioned:
 
+Install Node.js 26 or later from https://nodejs.org first.
+
 ```pwsh
-winget install Git.Git OpenJS.NodeJS.LTS dandavison.delta
+winget install Git.Git dandavison.delta
 git clone https://github.com/<you>/marshal.git ~/repos/marshal
 cd ~/repos/marshal
 npm install && npm run build && npm link
@@ -34,7 +36,6 @@ marshal add https://github.com/<you>/tool-suite.git --name suite --install-cwd c
 marshal add https://github.com/<you>/desktop-tool.git --install-cmd "./build.ps1" --platforms win32 -y
 
 marshal add-app Git.Git -y
-marshal add-app OpenJS.NodeJS.LTS -y
 marshal add-app dandavison.delta -y
 marshal add-app Microsoft.DotNet.SDK.9 --platforms win32 -y
 

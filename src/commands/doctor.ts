@@ -18,12 +18,12 @@ export interface CheckResult {
 
 function checkNode(): CheckResult {
   const major = parseInt(process.versions.node.split(".")[0], 10);
-  if (major < 22) {
+  if (major < 26) {
     return {
       name: "node",
       ok: false,
-      detail: `Node ${process.versions.node} (need >=22)`,
-      hint: "Install Node 22 or later from https://nodejs.org",
+      detail: `Node ${process.versions.node} (need >=26)`,
+      hint: "Install Node 26 or later from https://nodejs.org",
     };
   }
   return { name: "node", ok: true, detail: `Node ${process.versions.node}` };
@@ -152,7 +152,7 @@ async function runChecks(ctx: MarshalContext): Promise<CheckResult[]> {
   for (const vcs of requiredVcs(ctx)) {
     checks.push(checkExecutable(ctx, resolveBackend(vcs).bin, vcsInstallHint(vcs)));
   }
-  checks.push(checkExecutable(ctx, "npm", "Install Node.js (bundles npm): winget install OpenJS.NodeJS.LTS"));
+  checks.push(checkExecutable(ctx, "npm", "Install Node 26 or later (bundles npm) from https://nodejs.org"));
   if (ctx.platform === "win32") {
     checks.push(checkExecutable(ctx, "winget", "Install App Installer from the Microsoft Store"));
   }

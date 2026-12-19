@@ -17,7 +17,7 @@ export async function updateCommand(ctx: MarshalContext): Promise<number> {
   ctx.log.info(`Self-update in ${ctx.marshalSourceDir}`);
   const backend = ctx.backendFor(resolveMarshalVcs(ctx));
   ctx.log.info(`→ ${backend.pullCommand}`);
-  let pullChanged = true;
+  let pullChanged: boolean;
   try {
     const pull = await backend.pull(ctx, ctx.marshalSourceDir, { inherit: true });
     pullChanged = pull.changed;

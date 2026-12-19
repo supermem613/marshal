@@ -23,6 +23,23 @@ test("doctor: reports node check ok", async () => {
   }
 });
 
+test("doctor: requires Node 26 or later", async () => {
+  const t = makeContext();
+  const original = Object.getOwnPropertyDescriptor(process.versions, "node")!;
+  try {
+    Object.defineProperty(process.versions, "node", { value: "25.9.0", configurable: true });
+    await doctorCommand(t.ctx, { json: true });
+    const raw = t.log.captured.find((l) => l.startsWith("raw:"))!;
+    const node = JSON.parse(raw.slice(5)).checks.find((c: { name: string }) => c.name === "node");
+    assert.equal(node.ok, false);
+    assert.equal(node.detail, "Node 25.9.0 (need >=26)");
+    assert.match(node.hint, /Node 26 or later/);
+  } finally {
+    Object.defineProperty(process.versions, "node", original);
+    t.cleanup();
+  }
+});
+
 test("doctor: includes winget check on win32, omits on darwin", async () => {
   const tWin = makeContext({ platform: "win32" });
   const tMac = makeContext({ platform: "darwin" });

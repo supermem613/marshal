@@ -1,6 +1,6 @@
 {
   "name": "marshal",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Bind to a dotfiles repo and provision your CLI tool fleet — clone, build, install, and update everything from one manifest.",
   "type": "module",
   "bin": {
@@ -20,32 +20,28 @@
   "author": "Marcus Markiewicz",
   "license": "MIT",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=26.0.0"
   },
   "os": [
     "win32",
     "darwin"
   ],
   "dependencies": {
-    "chalk": "^5.4.1",
-    "commander": "^13.1.0",
-    "zod": "^3.24.4"
+    "chalk": "^6.0.1",
+    "commander": "^15.1.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.4",
-    "@types/node": "^22.19.0",
-    "eslint": "^9.18.0",
-    "globals": "^15.14.0",
-    "minimatch": "^10.0.1",
-    "tsx": "^4.21.0",
-    "typescript": "^5.7.0",
-    "typescript-eslint": "^8.20.0"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "minimatch": "^11.0.13",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0"
   },
   "overrides": {
-    "js-yaml": "^5.2.2",
-    "minimatch@3": {
-      "brace-expansion": "^1.1.18"
-    },
     "minimatch": {
       "brace-expansion": "^5.0.9"
     }

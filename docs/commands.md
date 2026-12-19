@@ -35,8 +35,10 @@ Full reference for every `marshal` subcommand. Run `marshal --help` for the same
 
 ### First machine
 
+Install Node.js 26 or later from https://nodejs.org first.
+
 ```pwsh
-winget install Git.Git OpenJS.NodeJS.LTS dandavison.delta
+winget install Git.Git dandavison.delta
 git clone https://github.com/<you>/marshal.git ~/repos/marshal
 cd ~/repos/marshal && npm install && npm run build && npm link
 git clone https://github.com/<you>/dotfiles.git ~/repos/dotfiles
